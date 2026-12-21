@@ -1,0 +1,455 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyPK8BTaLpPqbRiYXy2apAmP",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Vamsiyadav1472/-DSA0504---QUERY-PROCESSING-FOR-DATA-SCIENCE/blob/main/Class_Activity\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "\n",
+        "DSA0504 - QUERY PROCESSING FOR DATA SCIENCE"
+      ],
+      "metadata": {
+        "id": "JF3xDzZl50TN"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.read_csv('/content/ecommerce_dataset.csv')"
+      ],
+      "metadata": {
+        "id": "wuSr5Z4P557M"
+      },
+      "execution_count": 1,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "2. Display the first 10 and last 10 records"
+      ],
+      "metadata": {
+        "id": "s9eoJ7fY50ez"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(df.head(10))\n",
+        "print(df.tail(10))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "sFdj_PKT6Pqb",
+        "outputId": "4915c46b-e030-446c-dba4-f9a0239ad7d0"
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "    Order ID  Order Date        Product         Category       City  Quantity  \\\n",
+            "0  ORD-10001  2026-11-04     Smartwatch      Electronics      Delhi       1.0   \n",
+            "1  ORD-10002  2026-03-20        Monitor      Electronics       Pune       1.0   \n",
+            "2  ORD-10003  2026-07-15       Backpack      Accessories  Ahmedabad       2.0   \n",
+            "3  ORD-10004  2026-06-11     Study Desk        Furniture    Kolkata       2.0   \n",
+            "4  ORD-10005  2026-02-22     Smartphone      Electronics  Ahmedabad       5.0   \n",
+            "5  ORD-10006  2025-02-27     Smartphone      Electronics       Pune       4.0   \n",
+            "6  ORD-10007  2025-06-23         Laptop      Electronics    Chennai       2.0   \n",
+            "7  ORD-10008  2025-02-18      Air Fryer  Home Appliances       Pune       1.0   \n",
+            "8  ORD-10009  2026-03-16     Study Desk        Furniture       Pune       2.0   \n",
+            "9  ORD-10010  2026-10-04  Running Shoes          Apparel  Ahmedabad       3.0   \n",
+            "\n",
+            "   Unit Price  Total Amount Payment Method  \n",
+            "0     5857.36       5857.36     Debit Card  \n",
+            "1    14637.86      14637.86    Credit Card  \n",
+            "2     1719.26       3438.52     Debit Card  \n",
+            "3    11995.64      23991.28    Credit Card  \n",
+            "4    25242.11           NaN     Debit Card  \n",
+            "5    24585.61      98342.44    Net Banking  \n",
+            "6    56490.02     112980.04    Net Banking  \n",
+            "7     7204.95       7204.95     Debit Card  \n",
+            "8    11490.17      22980.34    Credit Card  \n",
+            "9     3273.02       9819.06            UPI  \n",
+            "      Order ID  Order Date       Product         Category       City  \\\n",
+            "990  ORD-10938  2025-03-15       Blender  Home Appliances     Mumbai   \n",
+            "991  ORD-10077  2025-10-01      Backpack      Accessories  Bengaluru   \n",
+            "992  ORD-10576  2025-05-09       Monitor      Electronics       Pune   \n",
+            "993  ORD-10939  2026-09-28    Smartphone      Electronics       Pune   \n",
+            "994  ORD-10295  2025-02-25    Smartphone      Electronics    Chennai   \n",
+            "995  ORD-10089  2025-06-07       Blender  Home Appliances       Pune   \n",
+            "996  ORD-10097  2026-09-29  Office Chair        Furniture    Kolkata   \n",
+            "997  ORD-10645  2026-05-30    Smartphone      Electronics    Chennai   \n",
+            "998  ORD-10307  2026-06-09  Office Chair        Furniture       Pune   \n",
+            "999  ORD-10429  2026-09-08    Smartwatch      Electronics    Kolkata   \n",
+            "\n",
+            "     Quantity  Unit Price  Total Amount    Payment Method  \n",
+            "990       1.0     2938.97       2938.97               UPI  \n",
+            "991       2.0     1805.21       3610.42       Credit Card  \n",
+            "992       1.0    15154.53      15154.53       Net Banking  \n",
+            "993       3.0    24670.77      74012.31        Debit Card  \n",
+            "994       3.0    24479.16      73437.48  Cash on Delivery  \n",
+            "995       NaN     2776.97       2776.97  Cash on Delivery  \n",
+            "996       1.0     8273.57       8273.57       Credit Card  \n",
+            "997       1.0    25576.63      25576.63               UPI  \n",
+            "998       2.0     8672.10      17344.20       Credit Card  \n",
+            "999       1.0     6141.84       6141.84  Cash on Delivery  \n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "3. Find the number of rows and columns"
+      ],
+      "metadata": {
+        "id": "VbfwUbSw50hn"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "rows, cols = df.shape\n",
+        "print(f\"Rows: {rows}, Columns: {cols}\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "5vDe8lJL6STx",
+        "outputId": "8d29509a-1cdf-4b92-a6ba-98894bc37d4b"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Rows: 1000, Columns: 9\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "4. Identify missing values in each column"
+      ],
+      "metadata": {
+        "id": "gvtK386V50ka"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(df.isnull().sum())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "M_-2QQrO6TrM",
+        "outputId": "81ead386-4cc9-4150-8547-2fc587b96617"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Order ID           0\n",
+            "Order Date         0\n",
+            "Product            0\n",
+            "Category           0\n",
+            "City               0\n",
+            "Quantity          21\n",
+            "Unit Price        20\n",
+            "Total Amount      25\n",
+            "Payment Method     0\n",
+            "dtype: int64\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "5. Remove duplicate records"
+      ],
+      "metadata": {
+        "id": "bTTPIwUL50mx"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df = df.drop_duplicates()\n",
+        "print(df)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "hdR9Q-2S6Vbk",
+        "outputId": "94ff9371-6549-4c0f-f899-e29c6b7bfcd9"
+      },
+      "execution_count": 11,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "      Order ID  Order Date        Product     Category       City  Quantity  \\\n",
+            "0    ORD-10001  2026-11-04     Smartwatch  Electronics      Delhi       1.0   \n",
+            "1    ORD-10002  2026-03-20        Monitor  Electronics       Pune       1.0   \n",
+            "2    ORD-10003  2026-07-15       Backpack  Accessories  Ahmedabad       2.0   \n",
+            "3    ORD-10004  2026-06-11     Study Desk    Furniture    Kolkata       2.0   \n",
+            "4    ORD-10005  2026-02-22     Smartphone  Electronics  Ahmedabad       5.0   \n",
+            "..         ...         ...            ...          ...        ...       ...   \n",
+            "970  ORD-10971  2026-02-07  Running Shoes      Apparel  Bengaluru       1.0   \n",
+            "971  ORD-10972  2026-06-25        Monitor  Electronics     Mumbai       2.0   \n",
+            "972  ORD-10973  2026-10-10       Backpack  Accessories  Ahmedabad       3.0   \n",
+            "973  ORD-10974  2025-02-03     Smartphone  Electronics    Chennai       1.0   \n",
+            "974  ORD-10975  2025-10-04         Laptop  Electronics     Mumbai       1.0   \n",
+            "\n",
+            "     Unit Price  Total Amount Payment Method  \n",
+            "0       5857.36   5857.360000     Debit Card  \n",
+            "1      14637.86  14637.860000    Credit Card  \n",
+            "2       1719.26   3438.520000     Debit Card  \n",
+            "3      11995.64  23991.280000    Credit Card  \n",
+            "4      25242.11  29053.735874     Debit Card  \n",
+            "..          ...           ...            ...  \n",
+            "970     3205.53   3205.530000    Net Banking  \n",
+            "971    14413.29  28826.580000     Debit Card  \n",
+            "972     1736.54   5209.620000    Credit Card  \n",
+            "973    24570.48  24570.480000            UPI  \n",
+            "974    54637.11  54637.110000     Debit Card  \n",
+            "\n",
+            "[975 rows x 9 columns]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "6. Replace missing numerical values with the mean"
+      ],
+      "metadata": {
+        "id": "2GKmkH9e50qS"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "num_cols = df.select_dtypes(include='number').columns\n",
+        "df[num_cols] = df[num_cols].fillna(df[num_cols].mean())\n",
+        "print(num_cols)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "LMRmvk2F6W1V",
+        "outputId": "4525920f-770f-4f89-9d8d-09fa2c4db67d"
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Index(['Quantity', 'Unit Price', 'Total Amount'], dtype='object')\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "7. Filter orders with Total Amount greater than 10,000"
+      ],
+      "metadata": {
+        "id": "ieeeu28s50tF"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "high_value_orders = df[df['Total Amount'] > 10000]\n",
+        "print(high_value_orders)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "D8W5izWp6YDv",
+        "outputId": "7529c09d-5936-40c1-e477-3c9222c3d818"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "      Order ID  Order Date     Product     Category       City  Quantity  \\\n",
+            "1    ORD-10002  2026-03-20     Monitor  Electronics       Pune       1.0   \n",
+            "3    ORD-10004  2026-06-11  Study Desk    Furniture    Kolkata       2.0   \n",
+            "4    ORD-10005  2026-02-22  Smartphone  Electronics  Ahmedabad       5.0   \n",
+            "5    ORD-10006  2025-02-27  Smartphone  Electronics       Pune       4.0   \n",
+            "6    ORD-10007  2025-06-23      Laptop  Electronics    Chennai       2.0   \n",
+            "..         ...         ...         ...          ...        ...       ...   \n",
+            "967  ORD-10968  2025-01-16  Headphones  Electronics  Ahmedabad       3.0   \n",
+            "969  ORD-10970  2026-01-21      Tablet  Electronics    Chennai       1.0   \n",
+            "971  ORD-10972  2026-06-25     Monitor  Electronics     Mumbai       2.0   \n",
+            "973  ORD-10974  2025-02-03  Smartphone  Electronics    Chennai       1.0   \n",
+            "974  ORD-10975  2025-10-04      Laptop  Electronics     Mumbai       1.0   \n",
+            "\n",
+            "     Unit Price   Total Amount Payment Method  \n",
+            "1      14637.86   14637.860000    Credit Card  \n",
+            "3      11995.64   23991.280000    Credit Card  \n",
+            "4      25242.11   29053.735874     Debit Card  \n",
+            "5      24585.61   98342.440000    Net Banking  \n",
+            "6      56490.02  112980.040000    Net Banking  \n",
+            "..          ...            ...            ...  \n",
+            "967     3599.71   10799.130000     Debit Card  \n",
+            "969    18519.51   18519.510000    Credit Card  \n",
+            "971    14413.29   28826.580000     Debit Card  \n",
+            "973    24570.48   24570.480000            UPI  \n",
+            "974    54637.11   54637.110000     Debit Card  \n",
+            "\n",
+            "[605 rows x 9 columns]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "8. Calculate city-wise total sales"
+      ],
+      "metadata": {
+        "id": "Und6gYei50v5"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "city_sales = df.groupby('City')['Total Amount'].sum().reset_index()\n",
+        "print(city_sales)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "9UiESLCC6Zck",
+        "outputId": "07383566-1fe2-4dd0-be8c-7f572a47aa5b"
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "        City  Total Amount\n",
+            "0  Ahmedabad  3.649076e+06\n",
+            "1  Bengaluru  3.347198e+06\n",
+            "2    Chennai  4.168827e+06\n",
+            "3      Delhi  3.771823e+06\n",
+            "4  Hyderabad  2.855257e+06\n",
+            "5    Kolkata  3.398006e+06\n",
+            "6     Mumbai  3.483398e+06\n",
+            "7       Pune  3.653807e+06\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "9. Find the highest-selling product"
+      ],
+      "metadata": {
+        "id": "5GgPKoPp50ym"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "highest_selling_product = df.groupby('Product')['Total Amount'].sum().idxmax()\n",
+        "print(f\"Highest-selling product: {highest_selling_product}\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "YD__QxZM6a_A",
+        "outputId": "a8343a74-11fc-454e-81bf-2c519cf34491"
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Highest-selling product: Laptop\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "10. Export the cleaned dataset into CSV, JSON and XML"
+      ],
+      "metadata": {
+        "id": "jZtrKCqq501E"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df.to_csv('cleaned_ecommerce.csv', index=False)\n",
+        "df.to_json('cleaned_ecommerce.json', orient='records', indent=4)\n",
+        "\n",
+        "df_xml = df.rename(columns=lambda x: x.replace(' ', '_'))\n",
+        "df_xml.to_xml('cleaned_ecommerce.xml', index=False)\n"
+      ],
+      "metadata": {
+        "id": "SE4XnzRU6cBc"
+      },
+      "execution_count": 14,
+      "outputs": []
+    }
+  ]
+}
